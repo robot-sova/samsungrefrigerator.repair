@@ -20,10 +20,10 @@ export const PATHS = [
   '/models/',
   ...MODELS.map((m) => `/models/${m.slug}/`),
   '/service-area/',
-  ...COUNTIES.flatMap((c) => [
-    `/service-area/${c.slug}/`,
-    ...(c.cityPages === false ? [] : c.cities.map((ct) => `/service-area/${c.slug}/${ct.slug}/`)),
-  ]),
+  // City pages are noindex since 12.12.2026 (owner): 55 near-identical templates were the site's
+  // scaled-content risk and brought ~2 clicks a month. They stay live for visitors and links,
+  // but out of the index and out of this list.
+  ...COUNTIES.map((c) => `/service-area/${c.slug}/`),
 ];
 
 /** Date of the rebuild. Bump when a page's content changes for real, not on every deploy. */

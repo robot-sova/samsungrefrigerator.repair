@@ -63,9 +63,11 @@ for (const file of html) {
 
 const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
 const inMap = new Set([...sitemap.matchAll(new RegExp(`<loc>https://${HOST.replace('.', '\\.')}(/[^<]*)</loc>`, 'g'))].map((m) => m[1]));
-const built = new Set(
-  html.map((f) => '/' + relative(DIST, f).replace(/\\/g, '/').replace(/index\.html$/, '')).filter((p) => p !== '/404.html'),
-);
+const pathOf = (f) => '/' + relative(DIST, f).replace(/\\/g, '/').replace(/index\.html$/, '');
+const isNoindex = (f) => /<meta name="robots" content="noindex/.test(readFileSync(f, 'utf8'));
+// noindex pages (city pages since 12.12.2026) live on the site but must stay out of the sitemap.
+const built = new Set(html.filter((f) => !isNoindex(f)).map(pathOf).filter((p) => p !== '/404.html'));
+for (const f of html.filter(isNoindex)) if (inMap.has(pathOf(f))) errors.push(`noindex page listed in sitemap: ${pathOf(f)}`);
 for (const p of built) if (!inMap.has(p)) errors.push(`page missing from sitemap: ${p}`);
 for (const p of inMap) if (!built.has(p)) errors.push(`sitemap lists a page that was not built: ${p}`);
 
