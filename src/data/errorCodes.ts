@@ -20,56 +20,56 @@ export const ERROR_CODES: ErrorCode[] = [
   {
     code: '1E',
     slug: '1e',
-    title: 'Samsung 1E Error — Ice Maker Fill Sensor',
+    title: 'Samsung 1E Error — Freezer Sensor',
     meaning:
-      "1E (sometimes shown as IE) means the ice maker fill sensor is reporting an open circuit or out-of-range value. The control board uses this sensor to confirm the ice mold is full of water before triggering the freeze-and-harvest cycle. Without a valid reading, the board never harvests, so no ice is produced even though everything else looks normal.",
+      "1E is the freezer temperature sensor error. Samsung's service documents list fault number 1 as the freezer room sensor: the main board sees the sensor circuit open, shorted, or reading outside its valid range (above 149°F or below -58°F). The board uses this sensor to decide when the freezer needs cooling, so with a bad reading it can no longer hold the freezer at the set temperature.",
     rootCauses: [
-      'Failed optical fill sensor inside the ice maker assembly',
-      'Damaged or pinched harness between the sensor and the main board',
-      'Frost block on the sensor optics',
+      'Failed freezer temperature sensor (thermistor)',
+      'Sensor connector pulled loose or making poor contact',
+      'Open or shorted sensor wiring',
       'Failed main control board (rare, but possible)',
     ],
     whatToTry: [
-      'Power-cycle the refrigerator at the breaker for 5 minutes.',
-      'Confirm the ice maker is turned on via the front panel.',
-      'Look at the ice maker — visible frost block on the sensor housing means the duct seal is failing and warm air is migrating in.',
+      'Write down the code and whether it blinks. Samsung advises against unplugging the refrigerator or pressing panel buttons to make a code go away — it makes the fault harder to diagnose.',
+      'Put a thermometer on a freezer shelf: the freezer should hold about 0°F (-18°C).',
+      'Keep the doors closed, and move frozen food to a cooler if the freezer is warming up.',
     ],
     whenToCallPro:
-      'If the code returns within 24 hours of a reset, the fill sensor or its harness needs replacement. If you also see the freeze-up pattern that drives most Samsung ice maker calls, plan on replacing the ice maker assembly with the redesigned part at the same time.',
+      'A 1E that stays on the display means the freezer sensor circuit needs testing: the sensor itself, its connector, and the wiring back to the main board. Until it is fixed the board is not measuring the freezer temperature correctly.',
     howWeFix:
-      "We test the sensor harness for continuity, replace the sensor or the full ice maker assembly depending on the failure, clear the code at the panel, and run a full fill-freeze-harvest cycle to confirm. Most 1E repairs are single-visit jobs because we carry the parts on the truck for the affected models.",
-    relatedServiceSlug: 'ice-maker-repair',
+      "We measure the sensor circuit at the main board (Samsung's service data treats a sensor above 100 kΩ as open and below 2 kΩ as shorted), then replace the sensor or repair the connector or wiring, whichever tested bad. We rerun the self-diagnosis to confirm the code is gone and check that the freezer is pulling back down to temperature.",
+    relatedServiceSlug: 'freezer-not-freezing',
     faq: [
       {
         q: 'Will the 1E error affect my fridge cooling?',
-        a: 'No — 1E is an ice maker subsystem code only. The fridge and freezer continue to cool normally. You can turn off the ice maker via the panel until the repair is done.',
+        a: 'It is a freezer sensor code, so the freezer is the compartment at risk: with a bad reading the board cannot regulate the freezer temperature. Check frozen food and move it to a cooler if it is softening.',
       },
       {
         q: 'Can I just clear the code and ignore it?',
-        a: "You can clear it, but it will return as soon as the ice maker tries to harvest again. Ice production won't resume until the underlying sensor is replaced.",
+        a: 'Clearing it does not fix the sensor circuit, and Samsung advises against trying to make a code go away from the panel. If the fault is still there, the refrigerator shows the code again the next time it checks itself.',
       },
       {
         q: 'How much does fixing 1E cost?',
-        a: "Most 1E repairs fall into the typical sensor-replacement range. If the freeze-up is also present and the redesigned ice maker is needed, it's a larger repair but still a single visit.",
+        a: 'A sensor or connector repair is at the inexpensive end; a main control board costs more. You get one price after the technician has tested the circuit, before any work starts.',
       },
     ],
   },
   {
     code: '5E',
     slug: '5e',
-    title: 'Samsung 5E Error — Fridge Defrost / Fridge Sensor',
+    title: 'Samsung 5E Error — Fridge Defrost Sensor',
     meaning:
       "5E reports a fridge-section defrost sensor (thermistor) reading out of range. This sensor tells the main control board when the fridge-side coil reaches the temperature that should trigger end-of-defrost. Without it, the board can't run a normal defrost cycle, and over time the coil ices up and cooling drops.",
     rootCauses: [
       'Failed defrost thermistor on the fridge-section coil',
       'Damaged sensor harness',
       'Loose connection at the main board',
-      'Demo mode accidentally enabled (rare false-positive trigger)',
+      'Sensor encased in ice after an incomplete defrost',
     ],
     whatToTry: [
-      'Power-cycle the refrigerator at the breaker for 5 minutes.',
-      'Confirm the fridge is not in Demo mode (OF OF on the panel).',
+      'Write down the code and whether it blinks. Samsung advises against unplugging the refrigerator or pressing panel buttons to make a code go away — it makes the fault harder to diagnose.',
       'Empty the fridge and check the rear inner wall for excessive frost.',
+      'Keep food a couple of inches clear of the vents on the rear wall of the fridge.',
     ],
     whenToCallPro:
       'A persistent 5E almost always means the sensor or its wiring needs replacement. The board can report the fault but cannot fix it. Untreated, the coil eventually ices over and the fridge stops cooling.',
@@ -82,8 +82,8 @@ export const ERROR_CODES: ErrorCode[] = [
         a: 'Eventually yes — without a working defrost sensor the cycle is incomplete, frost builds up on the coil over weeks, and airflow drops. Address it before it cascades into a not-cooling call.',
       },
       {
-        q: 'Is 5E the same as 5C or 5R?',
-        a: 'Different model series use slightly different display formats, but they all point to the same fridge thermistor circuit. The repair is the same.',
+        q: 'Is 5E the same as 4E?',
+        a: 'No. They are the same kind of fault on two different coils: Samsung lists 4E as the freezer defrost sensor and 5E as the fridge defrost sensor. The test and the repair are alike, but the sensor sits on a different evaporator.',
       },
     ],
   },
@@ -92,27 +92,27 @@ export const ERROR_CODES: ErrorCode[] = [
     slug: '8e',
     title: 'Samsung 8E Error — Ice Maker Sensor',
     meaning:
-      "8E reports a fault on the ice maker temperature sensor (thermistor). The board uses this sensor to time the harvest cycle — once the mold reaches the harvest threshold, the board triggers the eject motor. If the sensor reads out of range, no harvest happens.",
+      "8E reports a fault on the ice maker temperature sensor (thermistor). Samsung's code list names it the freezer ice maker sensor; some models report the sensor of the fridge-section ice maker as 14E instead. The board uses this sensor to time the harvest cycle — once the mold is cold enough, the board runs the eject motor. If the sensor reads out of range, no harvest happens.",
     rootCauses: [
       'Failed ice maker thermistor',
-      'Frosted-over sensor (warm-air migration into the ice room)',
-      'Damaged harness in the door hinge area',
+      'Sensor connector loose or making poor contact',
+      'Open or shorted sensor wiring',
       'Failed ice maker assembly',
     ],
     whatToTry: [
-      'Remove the ice bucket and look for a frost mass behind the ice maker.',
-      'Power-cycle the refrigerator at the breaker for 5 minutes.',
+      'Write down the code and whether it blinks. Samsung advises against unplugging the refrigerator or pressing panel buttons to make a code go away — it makes the fault harder to diagnose.',
+      'Remove the ice bucket and look for frost or ice built up around the ice maker.',
       'Confirm the freezer is holding 0°F (-18°C).',
     ],
     whenToCallPro:
-      "If 8E returns after a defrost and reset, the ice maker assembly typically needs replacement. This is one of the most common Samsung ice maker failures and the redesigned assembly addresses both the sensor and the freeze-up issue.",
+      'If 8E stays on the display, the ice maker sensor circuit needs testing. The sensor is part of the ice maker, so a failed sensor usually means replacing the ice maker assembly. If the ice compartment is also frozen up, that has to be cleared and its cause fixed on the same visit.',
     howWeFix:
-      "On the visit we thaw any ice block, replace the duct seal that lets warm air in, and install a new ice maker (the redesigned assembly when the model is affected). After installation we run a manual harvest cycle and verify the panel clears 8E.",
+      "On the visit we test the sensor circuit, thaw any ice with a steamer, and replace the ice maker assembly when its sensor has failed. On French Door models with a frozen ice room we also follow Samsung's service procedure for it: remove all the ice, seal the gaps in the ice room and check the fill tube. Then we run the ice maker test cycle and confirm the code is gone.",
     relatedServiceSlug: 'ice-maker-repair',
     faq: [
       {
         q: 'My ice maker is also frozen solid. Are these the same problem?',
-        a: 'Yes — the freeze-up and 8E are the same root cause. Warm humid air is reaching the ice room, frosting the sensor, and the board reports the sensor is out of range.',
+        a: "They often show up together, but they are two faults. 8E is the sensor circuit. A frozen ice compartment is ice build-up, which Samsung's service bulletins trace to air leaking into the ice room, a fill tube that sprays water, a failed ice room fan or a blocked drain. Both need to be dealt with on the same visit.",
       },
       {
         q: 'Can I disable the ice maker and just live with it?',
@@ -127,15 +127,15 @@ export const ERROR_CODES: ErrorCode[] = [
     meaning:
       "21E means the freezer evaporator fan motor is not turning at the speed the main board expects, or is reporting no rotation at all. With no airflow over the cold coil, the freezer can't get cold even though the compressor is running.",
     rootCauses: [
-      'Failed evaporator fan motor (most common)',
-      'Ice buildup behind the rear freezer panel jamming the fan blade',
+      'Ice around the fan blade — the usual cause according to Samsung, from a door left open or a gap in the door gasket',
+      'Failed evaporator fan motor',
       'Damaged fan harness',
       'Failed main control board fan driver',
     ],
     whatToTry: [
-      'Listen at the back of the freezer for a fan running.',
-      'Check for ice buildup behind the rear freezer panel — but do not pry it open.',
-      'Power-cycle and confirm the code clears.',
+      'With the freezer closed, listen for the fan behind the rear panel. It stops while the door is open, so you will not hear it with the door open.',
+      'Make sure the freezer is not packed so full that it cannot close completely, and check that the door gasket touches all the way around.',
+      'Samsung says you can defrost the unit yourself: empty it and leave it switched off with the doors open until the ice has melted, then restart. If the code comes back, it needs service.',
     ],
     whenToCallPro:
       'If you hear no fan sound or the code returns, the evaporator fan motor needs replacement. We also inspect the defrost system because a defrost fault often causes the ice that jams the fan in the first place.',
@@ -145,11 +145,11 @@ export const ERROR_CODES: ErrorCode[] = [
     faq: [
       {
         q: 'Why does my fan keep failing?',
-        a: 'Usually because the defrost system is also weak — ice builds up behind the panel, contacts the blade, and burns out the fan motor. Replacing only the fan without addressing defrost is a temporary fix.',
+        a: 'Usually because ice keeps reaching it. Ice builds up behind the panel — from a weak defrost system, a door left open or a gap in the gasket — and stops the blade. Replacing only the fan without removing the source of the ice is a temporary fix.',
       },
       {
         q: 'How fast does the freezer warm up after 21E appears?',
-        a: 'Within hours the freezer drifts up to 10-25°F. Move ice cream and frozen food to a cooler if the repair is more than 4-6 hours away.',
+        a: 'It starts warming within hours. Move ice cream and frozen food to a cooler if the repair is more than a few hours away.',
       },
     ],
   },
@@ -158,22 +158,22 @@ export const ERROR_CODES: ErrorCode[] = [
     slug: '22e',
     title: 'Samsung 22E Error — Fridge Evaporator Fan',
     meaning:
-      "22E reports a fridge-side fan failure on Samsung Twin Cooling models. These units have a dedicated fridge-section fan that pushes air across the fridge coil. When it fails or stalls, the fridge warms up while the freezer stays cold.",
+      '22E (22C on some displays) reports a fridge-side fan failure on Samsung Twin Cooling models. These units have a dedicated fridge-section fan that pushes air across the fridge coil. When it fails or stalls, the fridge warms up while the freezer stays cold.',
     rootCauses: [
+      'Ice on the fridge evaporator reaching the fan blade — Samsung traces it to a clogged defrost drain, an air leak or an incomplete defrost',
+      'Fridge door left open too long',
       'Failed fridge fan motor',
-      'Frosted fan blade from a defrost-system fault',
       'Damaged fan harness',
-      'Vent blocked by stored food',
     ],
     whatToTry: [
-      'Check that nothing is blocking the rear vent inside the fridge.',
-      'Power-cycle the unit for 5 minutes.',
-      'Confirm Power Cool mode is not stuck on (it forces continuous fan run).',
+      "Samsung's own first step for 22E: move the food to a cooler, unplug the refrigerator and leave the doors open for a few hours so the ice around the fan melts. Then plug it back in and close the doors.",
+      'Check that the fridge doors close fully and the gaskets seal — a door left open is one of the causes Samsung lists.',
+      'If the code returns, it needs service.',
     ],
     whenToCallPro:
-      'A 22E that returns after a clear vent and reset means the fridge fan motor or its driver circuit needs service. We also check the defrost cycle — fan failures are often a downstream symptom of a deeper defrost issue on Twin Cooling units.',
+      'A 22E that returns after a full defrost means the fan motor, its circuit or the source of the ice needs service. We check the fridge evaporator, its defrost heater and sensor, and the defrost drain — on Samsung dual-evaporator models an iced-over fridge coil is the usual reason the fan stops.',
     howWeFix:
-      'We pull the rear fridge panel, test the fan motor, replace if failed, and verify normal airflow at the upper fridge vent before closing.',
+      'We remove the rear panel of the fridge compartment, melt any ice on the evaporator, clear the defrost drain, test the fan motor and replace it if it has failed, and verify normal airflow at the upper fridge vent before closing.',
     relatedServiceSlug: 'not-cooling',
     faq: [
       {
@@ -191,21 +191,22 @@ export const ERROR_CODES: ErrorCode[] = [
     slug: '41c',
     title: 'Samsung 41C Error — Main Board to Display Communication',
     meaning:
-      "41C (sometimes 14C) indicates the main control board on the back of the unit cannot communicate with the display board on the door. Cooling continues because the main board runs the cooling cycle independently, but the panel becomes unreliable — settings may not save, codes flicker, and Power Cool may not engage.",
+      '41C is a communication error between the main control board and the display. Samsung lists it for 3-Door French Door Family Hub models, where it often appears after a software update; its service bulletin traces repeat cases to signal interference or a poor connection between the screen and the main board. Cooling normally continues, but the panel may not respond reliably.',
     rootCauses: [
-      'Damaged ribbon cable between display and main board',
-      'Failed display board',
-      'Failed main PCB',
-      'Moisture intrusion at the door hinge wiring',
+      'Family Hub software that is out of date',
+      'Loose or damaged connector or wiring between the display and the main board, including the wiring through the door hinge',
+      'Signal interference from wiring that overlaps components inside the control box',
+      'Failed display board or main PCB',
     ],
     whatToTry: [
-      'Power-cycle the refrigerator at the breaker for 10 minutes.',
-      'Confirm the door is fully closed (some models suspend communication when the door is open).',
+      "On a Family Hub, confirm the latest software update has been downloaded and installed — Samsung's first step for this code.",
+      'If 41C shows once right after an update, tap OK. Samsung treats a single occurrence after an update as normal.',
+      'If it appears again, it needs service.',
     ],
     whenToCallPro:
-      'A persistent 41C usually traces to a damaged ribbon cable, a failed display board, or a failed main PCB. It needs hands-on diagnosis to isolate which one. Cheap problem (cable) or expensive problem (board) — only diagnosis tells the difference.',
+      'A 41C that keeps returning usually traces to a connector or wiring fault between the display and the main board, a failed display board, or a failed main PCB. It needs hands-on diagnosis to isolate which one. Cheap problem (wiring) or expensive problem (board) — only diagnosis tells the difference.',
     howWeFix:
-      "We open the door hinge wiring channel, inspect the ribbon cable for damage or moisture corrosion, and test the data line voltages at both ends. Replace the cable, the display board, or the main PCB depending on what tests fail.",
+      'We check the connectors at the main board and at the display, the wiring through the door hinge and how the harness is routed inside the control box, and confirm the software is current. Then we replace the wiring, the display or the main PCB, depending on what tests fail.',
     relatedServiceSlug: 'control-board-repair',
     faq: [
       {
@@ -214,30 +215,30 @@ export const ERROR_CODES: ErrorCode[] = [
       },
       {
         q: 'Could a power surge cause 41C?',
-        a: 'Yes — a surge can damage the data transceivers on either board. If 41C appeared right after a storm or grid event, surge damage is likely.',
+        a: 'It can. Samsung lists a recent power surge among the causes of its panel communication errors. If 41C appeared right after a storm or grid event, surge damage is possible; on a Family Hub, check for a pending software update first.',
       },
     ],
   },
   {
     code: '84C',
     slug: '84c',
-    title: 'Samsung 84C Error — Compressor Start Failure',
+    title: 'Samsung 84C Error — Compressor Lock',
     meaning:
-      "84C reports that the digital inverter compressor failed to start, or that the inverter board cannot drive it. The fridge will not cool at all until this is resolved. It is the most serious of the common Samsung error codes because the underlying cause is in the cooling system itself.",
+      "84C is Samsung's compressor lock error: the inverter board detects that the digital inverter compressor motor is locked or is not turning at the speed it commands. (A plain start failure has its own fault number, 81.) The fridge will not cool properly until this is resolved. It is the most serious of the common Samsung error codes because the underlying cause is in the cooling system itself.",
     rootCauses: [
-      'Failed inverter board (most common)',
-      'Failed compressor windings',
-      'Open or damaged wiring between inverter and compressor',
-      'Voltage drop on a shared circuit preventing start',
+      'Failed inverter board',
+      'Compressor mechanically locked, or its windings failed',
+      "A fault in the sealed system — Samsung's checklist for this code is the compressor and the refrigeration cycle",
+      'Low or unstable supply voltage',
     ],
     whatToTry: [
-      'Power-cycle the refrigerator at the breaker for 10 minutes.',
+      "Write down the code. Samsung's guidance for 84C is to request service, and it advises against unplugging the fridge or pressing panel buttons to clear a code.",
       'Confirm the unit is on a properly grounded dedicated circuit, not sharing with a microwave or AC.',
     ],
     whenToCallPro:
-      "84C almost always requires replacing either the inverter board or the compressor. This is not a DIY repair — sealed-system work needs EPA certification and the inverter board carries lethal voltages until fully discharged. Call.",
+      'An 84C that does not clear means testing the inverter board, the compressor and the supply voltage, then replacing whichever has failed. This is not a DIY repair — opening a sealed system charged with R-134a legally requires EPA Section 608 certification, the R-600a used in other Samsung units is flammable, and the inverter board carries lethal voltages until fully discharged. Call.',
     howWeFix:
-      "We test the inverter board first because it's the more common failure and roughly an eighth of the cost of a compressor. If the board tests good, we test compressor windings. Replacement of either resolves 84C; on a confirmed bad compressor we present the cost vs. replacement decision honestly before any work starts.",
+      "We test the inverter board first because it is the cheaper part to replace, and we check the supply voltage, which Samsung's checklist for this code also includes. If the board tests good, we test compressor windings. Replacement of either resolves 84C; on a confirmed bad compressor we present the cost vs. replacement decision honestly before any work starts.",
     relatedServiceSlug: 'compressor-repair',
     faq: [
       {
@@ -246,7 +247,7 @@ export const ERROR_CODES: ErrorCode[] = [
       },
       {
         q: 'Is the compressor under warranty?',
-        a: "Samsung typically covers compressors for 10 years (parts only — labor is usually only first-year). Have model and serial ready and we will check warranty status before quoting.",
+        a: "Samsung's U.S. limited warranty covers the digital inverter compressor for 10 years on the part and 5 years on labor, and the sealed system for 5 years parts and labor. Warranty repairs go through Samsung's own service network, not through us — so if your unit is inside those terms, call Samsung first. Have the model and serial number ready and we will tell you whether it is worth that call.",
       },
       {
         q: 'Should I just replace the fridge?',
@@ -259,30 +260,30 @@ export const ERROR_CODES: ErrorCode[] = [
     slug: 'of-of',
     title: 'Samsung OF OF — Demo / Cooling-Off Mode',
     meaning:
-      "OF OF (sometimes shown as O FF or O F) is not an error — it means the refrigerator is in showroom Demo mode. Lights, panel, and fans work, but the compressor never runs. The fridge looks alive but never gets cold. Often activated accidentally by a button-combination press.",
+      'OF OF (also shown as O FF, OFF OFF or scrolling temperature bars) is not an error — it means the refrigerator is in Cooling Off mode, also called Demo or Shop mode. Lights, panel, and fans work, but the compressor never runs. The fridge looks alive but never gets cold. Often activated accidentally by a button-combination press.',
     rootCauses: [
-      'Demo mode accidentally enabled by a panel button combination',
-      'Cooling Off mode enabled in Family Hub settings',
-      'Power outage that left the unit in showroom state',
+      'Cooling Off (Demo) mode accidentally enabled by a panel button combination',
+      'Cooling Off switched on in the Family Hub Fridge Manager app',
+      'Unit never taken out of showroom mode after delivery — unplugging it does not cancel the mode',
     ],
     whatToTry: [
-      "On most Samsung models: hold Energy Saver + Lighting (or Power Cool + Power Freeze) for 8 seconds to exit Demo mode.",
-      "On Family Hub models: exit through Settings → Cooling Off.",
-      "Listen for the compressor to start within 10 minutes after exiting.",
+      'On most models with the control panel on the door: touch and hold the top two buttons on the left side of the panel for 5-8 seconds, until the refrigerator chimes. If nothing changes, hold those two plus the top button on the right side — newer panels need all three.',
+      'On Family Hub models: Apps → Fridge Manager → Fridge Settings → Cooling Off → Deactivate → Proceed.',
+      'The code disappears after a few seconds and cooling restarts. If the display goes back to OF OF, repeat the steps.',
     ],
     whenToCallPro:
-      "If the compressor still does not start after exiting Demo mode, you have a real cooling fault — usually 84C territory — and need service.",
+      'If the refrigerator still does not cool after it has left Cooling Off mode, you have a real cooling fault and need service.',
     howWeFix:
       "If exiting Demo mode does resolve it, no service is needed and we will tell you that on the phone. If it doesn't, we treat it as a no-cool diagnostic call and find the underlying fault on-site.",
     relatedServiceSlug: 'not-cooling',
     faq: [
       {
         q: "I hold the buttons but it won't exit Demo mode. What now?",
-        a: "Different model years use different button combinations. Try Power Cool + Power Freeze for 8 seconds. Try Energy Saver + Fridge for 8 seconds. If none work, your model uses a unique combo and we can confirm over the phone.",
+        a: 'The buttons depend on where the panel is. Panel on the door frame: hold Power Freeze and Freezer for about 8 seconds; if that does nothing, hold Power Freeze, Freezer and Fridge; if your panel does not have those, hold Ice Off and Freezer. Bespoke models: hold < and > for 6 seconds, then press O. If none of these work, your user manual lists the combination for your model, and we can confirm it over the phone.',
       },
       {
         q: 'Why would Demo mode activate by itself?',
-        a: "It usually doesn't — most cases are accidental button presses (often by kids), or the previous owner left it in showroom mode and a power outage triggered the indicator.",
+        a: "It doesn't. It is switched on by a button combination — usually by accident, often by kids — or the unit was never taken out of showroom mode. Unplugging the refrigerator does not cancel it.",
       },
     ],
   },
@@ -291,30 +292,30 @@ export const ERROR_CODES: ErrorCode[] = [
     slug: 'pc-er',
     title: 'Samsung PC ER — Panel to Control Communication',
     meaning:
-      "PC ER reports a communication failure between the front display panel and the main control board. Symptom-wise it overlaps with 41C — panel becomes unreliable, settings may not stick, codes flicker. Often appears after a power surge or moisture event.",
+      'PC ER (or PC CH) reports a communication failure between the front display panel and the main control board. Symptom-wise it overlaps with 41C — panel becomes unreliable, settings may not stick, codes flicker. Samsung says it can appear after a power surge or when the door wiring is not properly connected.',
     rootCauses: [
-      'Damaged data line between panel and main board',
+      'Door wire harness connector loose or not fully seated',
+      'Recent power surge',
       'Failed display board',
       'Failed main PCB',
-      'Moisture corrosion at the door hinge wiring channel',
     ],
     whatToTry: [
-      'Power-cycle the refrigerator at the breaker for 10 minutes.',
-      'Inspect the door wiring harness for visible damage if it routes through the hinge.',
+      "Samsung's own steps for this code: unplug the refrigerator or switch it off at the circuit breaker, disconnect and reconnect the wire harness above the door, then restore power.",
+      'If the code returns, it needs service.',
     ],
     whenToCallPro:
-      "PC ER that doesn't clear after a reset means the display board, the main board, or the harness between them needs replacement. Diagnosis on-site narrows down which.",
+      'PC ER that comes back after the harness has been reconnected means the display board, the main board, or the wiring between them needs repair. Diagnosis on-site narrows down which.',
     howWeFix:
-      "Same diagnostic path as 41C: open the hinge wiring channel, inspect the ribbon cable, test the data lines at both boards, and replace the failed component. Most PC ER repairs are single-visit jobs.",
+      'Same diagnostic path as 41C: check the harness connectors above the door and at the main board, inspect the wiring through the hinge, test the data lines at both boards, and replace the failed component. Most PC ER repairs are single-visit jobs.',
     relatedServiceSlug: 'control-board-repair',
     faq: [
       {
         q: 'How is PC ER different from 41C?',
-        a: "Both are panel-to-main-board communication errors. Different model years use different code formats — PC ER on some, 41C on others, occasionally both on the same unit. The diagnostic path and the repair are the same.",
+        a: "Both point at the link between the display and the main board. In Samsung's service documents the panel-to-main communication error is fault number 41, and the panel shows it as PC ER; 41C is how Family Hub models report a display communication fault. The diagnostic path is the same.",
       },
       {
         q: 'It started right after we lost power. Connection?',
-        a: "Almost certainly — power surges damage the data transceivers on Samsung's boards. Surge protection on the dedicated fridge circuit prevents most of these.",
+        a: 'Quite possibly — Samsung lists a recent power surge as a cause of this code. Try its fix first: power off, reconnect the wire harness above the door, power on. If the code stays, a board may have been damaged.',
       },
     ],
   },

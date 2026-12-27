@@ -29,7 +29,7 @@ export const modelPhoto: Record<string, PhotoId> = {
 
 /** Error code → the photo of the part it points at. */
 export const codePhoto: Record<string, PhotoId> = {
-  '1e': 'icemaker-01',
+  '1e': 'parts-01',
   '5e': 'evaporator-01',
   '8e': 'icemaker-02',
   '21e': 'fan-01',

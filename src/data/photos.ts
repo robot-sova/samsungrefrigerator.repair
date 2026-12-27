@@ -10,7 +10,7 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.j
 export const photoAlt = {
   'home-hero': 'Technician kneeling on a drop cloth in front of a stainless French door refrigerator with the freezer drawer open',
   'arrival-01': 'Plain white service van with open rear doors parked in front of a stucco house on a Southern California street',
-  'evaporator-01': 'Freezer with the rear panel removed, the evaporator coil buried in a block of frost',
+  'evaporator-01': 'French door refrigerator with the rear panel of the fridge compartment removed, the evaporator coil buried in a block of frost',
   'defrost-01': 'Multimeter probes on the defrost heater under a cleared evaporator coil',
   'icemaker-01': 'Ice maker assembly crusted with frost being slid out of the ice compartment in a French door refrigerator',
   'icemaker-02': 'Frosted old ice maker next to a new ice maker assembly on a drop cloth',

@@ -34,7 +34,7 @@ export const SERVICES: Service[] = [
     shortDescription:
       'Diagnosis and repair when your Samsung fridge stops holding temperature, runs warm, or only the freezer cools.',
     longIntro:
-      "A Samsung refrigerator that's no longer cooling is the most common call we run, and on Samsung the most common root cause is not what most homeowners expect. Nine times out of ten the freezer is still cold, the fridge section is creeping toward room temperature, and the front panel reads normal. That pattern almost always points to the defrost system on the freezer side — not the compressor.\n\nSamsung's twin-cooling and French Door designs route fresh-frozen air from the freezer evaporator up into the fridge through a small duct. When the evaporator coil ices over (failed defrost heater, defrost sensor, or main board defrost timer), airflow stops and the fridge goes warm while the freezer stays cold. Pulling the rear freezer panel almost always reveals a wall of frost.\n\nThe other common cooling failure on Samsung refrigerators is the evaporator fan motor. It's a small DC motor with a known failure mode — bearings dry out, the blade slows or stops, and you'll often hear a faint warble or clicking before it dies completely. Either way, the fix is straightforward when diagnosed correctly. Misdiagnosis (replacing the compressor when it's a $40 sensor) is what costs people money on Samsung repairs.",
+      "A Samsung refrigerator that's no longer cooling is the most common call we run, and on Samsung the most common root cause is not what most homeowners expect. Most often the freezer is still cold, the fridge section is creeping toward room temperature, and the front panel reads normal. That pattern almost always points to a frosted evaporator coil or a stalled fan — not the compressor.\n\nWhere the frost is depends on the design. Most Samsung French Door and 4-Door models are dual-evaporator (Twin Cooling Plus): the fridge has its own coil and fan behind the rear wall of the fridge compartment. When that coil ices over — Samsung's service bulletins point to a clogged defrost drain, an air leak or an incomplete defrost — the ice reaches the fan, airflow stops, and the fridge goes warm while the freezer stays cold, often with a 22E code. On single-evaporator models, including many side-by-sides, one coil in the freezer cools both sides and a damper lets cold air into the fridge; there the wall of frost is behind the rear freezer panel.\n\nThe other common cooling failure on Samsung refrigerators is the evaporator fan motor. It's a small brushless DC motor whose speed the main board monitors: when the blade slows or stops, the board flags a fan error (21E for the freezer fan, 22E for the fridge fan). You'll often hear a faint warble or clicking before it stops completely. Either way, the fix is straightforward when diagnosed correctly. Misdiagnosis (replacing the compressor when it's a $40 sensor) is what costs people money on Samsung repairs.",
     symptoms: [
       'Fridge section is warm but freezer is still cold',
       'Both compartments warm, compressor running constantly',
@@ -45,17 +45,17 @@ export const SERVICES: Service[] = [
     ],
     commonCauses: [
       'Frosted-over evaporator coil from a defrost-system fault',
-      'Failed evaporator fan motor in the freezer',
+      'Failed evaporator fan motor (fridge or freezer)',
       'Sealed-system refrigerant leak',
       'Faulty main control board (PCB)',
-      'Damper assembly stuck closed between freezer and fridge',
+      'Damper stuck closed between freezer and fridge (single-evaporator models)',
       'Failed defrost heater, sensor, or thermal fuse',
     ],
     causes: [
       {
         title: 'Frosted-over evaporator coil',
         explanation:
-          "On Samsung French Door and 4-Door refrigerators this is by far the most common cause. The defrost cycle stops working, frost builds up on the evaporator coil over weeks, and once airflow is blocked the fridge can't cool. Hidden behind the rear freezer panel.",
+          "On Samsung French Door and 4-Door refrigerators this is by far the most common cause. The defrost cycle stops working or the defrost drain clogs, frost builds up on the evaporator coil, and once it blocks the airflow or reaches the fan the fridge can't cool. On dual-evaporator French Door models the coil that matters is behind the rear wall of the fridge compartment; on single-evaporator models it is behind the rear freezer panel.",
       },
       {
         title: 'Failed evaporator fan motor',
@@ -65,7 +65,7 @@ export const SERVICES: Service[] = [
       {
         title: 'Sealed-system leak',
         explanation:
-          "Less common on newer Samsung units, but still seen — typically a small leak at the freezer evaporator or in the suction line. Diagnosed with leak-detection equipment, requires EPA-certified repair.",
+          "Less common than frost and fan faults. The telltale sign is an evaporator with no frost, or only a partial frost pattern, while the compressor runs. Opening a system charged with R-134a requires EPA Section 608 certification.",
       },
       {
         title: 'Main control board (PCB)',
@@ -75,28 +75,28 @@ export const SERVICES: Service[] = [
       {
         title: 'Damper assembly stuck closed',
         explanation:
-          "The motorized flap that controls cold airflow from freezer to fridge. When it sticks closed (or the motor fails) the fridge starves for cold air while the freezer stays cold.",
+          "On single-evaporator models, the motorized flap that controls cold airflow from freezer to fridge. When it sticks closed (or the motor fails) the fridge starves for cold air while the freezer stays cold.",
       },
       {
         title: 'Defrost heater, sensor, or thermal fuse',
         explanation:
-          "Any of the three failing breaks the defrost cycle. The heater is most likely on units 5+ years old. The thermal fuse is one-time-use and pops if the system overheats.",
+          "Any of the three failing breaks the defrost cycle. The thermal fuse or bimetal opens the heater circuit if it overheats.",
       },
     ],
     repairSteps: [
       'Confirm the symptom pattern — fridge warm vs both warm vs intermittent — and check for ice on the rear freezer wall.',
-      'Pull the rear freezer panel to inspect the evaporator coil. A frost block confirms a defrost-system fault.',
+      'Remove the evaporator cover — in the fridge compartment on dual-evaporator models, in the freezer on single-evaporator ones — and inspect the coil. A block of ice confirms a defrost or drain fault.',
       'Test the evaporator fan motor, defrost heater, defrost thermistor, and main board defrost output.',
       'Replace the failed component, restore the panel, and let the unit run a full cycle to verify cold air resumes at the upper fridge vent.',
-      'Re-verify temperatures after 4-6 hours. Most cooling repairs settle into spec within that window.',
+      'Confirm the temperature is dropping before leaving. Full recovery takes longer: Samsung notes a refrigerator can need up to 28 hours to reach its set temperature.',
     ],
     diyVsCall:
-      "Power-cycling the unit at the breaker for 5-10 minutes is a safe first step — it can clear a stuck defrost cycle and resume cooling. Past that, opening the rear freezer panel and probing the defrost system is professional work: the heater runs at line voltage, the thermal fuse is one-time-use, and a misdiagnosis here usually means buying a $400 main board you don't need. If a power-cycle didn't fix it, call.",
+      "If no error code is showing, Samsung's own first step is a power cycle: unplug the fridge or switch it off at the breaker for two minutes, then restore power — it runs a self-test as it restarts and shows a code if it finds a fault. If a code is already showing, leave it on and write it down. Past that, opening the evaporator cover and probing the defrost system is professional work: the heater runs at line voltage, and a misdiagnosis here usually means buying a $400 main board you don't need. If a power cycle didn't fix it, call.",
     relatedErrorCodes: ['5E', '21E', '22E', '84C'],
     faq: [
       {
         q: 'My freezer is fine but the fridge is warm — is the compressor dead?',
-        a: "Almost certainly not. That exact pattern is the signature of a Samsung defrost-system fault. The compressor is doing its job — air just isn't reaching the fridge. The fix is usually a defrost heater, sensor, or main-board issue. Replacing the compressor on this symptom would be a waste.",
+        a: "Almost certainly not. That exact pattern is the signature of a frosted evaporator or a stalled fan. The compressor is doing its job — air just isn't moving through the fridge. The fix is usually a defrost heater, a sensor, a drain repair or a fan. Replacing the compressor on this symptom would be a waste.",
       },
       {
         q: 'How long can I keep food in a Samsung fridge that just stopped cooling?',
@@ -117,11 +117,11 @@ export const SERVICES: Service[] = [
     title: 'Samsung Ice Maker Repair',
     h1: 'Samsung Ice Maker Repair: Stop the Freeze-Ups, Leaks, and No-Ice Days',
     metaDescription:
-      'Samsung ice maker repair for French Door, Family Hub, and side-by-side models. Fix freeze-ups, no ice, leaks, and 1E/8E errors. Call {PHONE}.',
+      'Samsung ice maker repair for French Door, Family Hub, and side-by-side models. Fix freeze-ups, no ice, leaks, and 8E/39E errors. Call {PHONE}.',
     shortDescription:
       'Specialized repair for the troublesome Samsung French Door ice maker — freeze-ups, no ice production, leaks, and ice maker error codes.',
     longIntro:
-      "If you own a Samsung French Door refrigerator, there's a roughly even chance you'll need ice maker service in the first five years. The fridge-section ice rooms on those models have a known design issue — water vapor migrates into the ice compartment, freezes against the walls and around the auger, and the whole thing locks up. Symptoms range from no ice production to small-cube production to a slab of ice you can't pry out.\n\nThe second-most-common Samsung ice maker call is 1E or 8E on the panel — fill sensor or ice maker thermistor errors. Those are usually a sensor or harness issue, occasionally a frosted sensor that cleared itself but flagged the code. The third pattern is leaks: water dripping from the dispenser, water under the ice bucket, or pooling in the freezer floor. The leak source is usually one of three things — the fill tube, the inlet valve, or a cracked auger housing.\n\nThe good news is Samsung now sells a redesigned ice maker assembly that addresses the original freeze-up issue, and replacement is a same-visit job. We carry the redesigned units on the truck for the most-affected model series.",
+      "If you own a Samsung French Door refrigerator, the ice maker is the part most likely to need service. Samsung has issued service bulletins on the fridge-section ice rooms of its 2014–2017 French Door models for exactly this: moisture gets into the ice compartment, freezes around the ice maker and the auger, and the whole thing locks up. Symptoms range from no ice production to small-cube production to a slab of ice you can't pry out.\n\nThe second-most-common Samsung ice maker call is an ice maker code on the panel — 8E or 14E for the ice maker sensor, 39E for an ice maker function error, 40E for the ice room fan. Those point at the ice maker assembly, its wiring or the fan. The third pattern is leaks: water dripping from the dispenser, water under the ice bucket, or pooling in the freezer floor. The leak source is usually the fill tube, the inlet valve, a cracked ice bucket or a frozen ice room drain.\n\nThe good news is that Samsung has published the repair: remove every trace of ice from the ice room, seal the gaps in its liner with Samsung's sealant, set the fill tube correctly, fit the Y-clip to the cooling pipe, and replace the fan assembly or the ice maker if they have failed. Done completely, it is a same-visit job. We carry the parts on the truck for the most-affected model series.",
     symptoms: [
       'Ice maker producing no ice',
       'Ice cubes are small, hollow, or stuck together in a clump',
@@ -129,36 +129,36 @@ export const SERVICES: Service[] = [
       'Water leaking from the dispenser line into the door',
       'Water pooling under the ice bucket inside the freezer',
       'Loud grinding or knocking from the ice maker auger',
-      '1E or 8E error code on the panel',
+      '8E, 14E, 39E or 40E error code on the panel',
     ],
     commonCauses: [
-      'Failed ice maker fill sensor (1E)',
-      'Frosted-over ice maker due to a damaged duct seal',
+      'Ice room fan failure (40E)',
+      'Frosted-over ice maker from air leaking into the ice room',
       'Auger motor failure',
       'Clogged or kinked water line',
       'Failed water inlet valve',
-      'Ice maker thermistor failure (8E)',
+      'Ice maker thermistor failure (8E / 14E)',
     ],
     causes: [
       {
-        title: 'Ice room frost migration (the famous Samsung issue)',
+        title: 'Ice room frost (the well-known Samsung issue)',
         explanation:
-          "Warm humid air leaks past the duct seal into the fridge-section ice compartment. Vapor freezes on the walls and around the ice maker. Eventually the maker is encased in frost. Affects most French Door models built before the redesign.",
+          "Warmer air from the fridge section is drawn into the ice compartment through gaps in the ice room liner, and the moisture freezes around the ice maker until it is encased in frost. Samsung's service bulletin on it covers French Door models produced from 2014 to September 2017.",
       },
       {
-        title: 'Failed fill sensor (1E)',
+        title: 'Fill tube spraying water',
         explanation:
-          "The optical sensor that confirms the ice mold is full of water. When it fails the board never harvests, so no ice is produced even though everything else looks normal.",
+          "The water line is pushed too far into the ice maker's fill tube fitting, so water splashes out during the fill, settles on the ice maker and turns to frost. Samsung lists it as the first thing to check on a frosted ice maker.",
       },
       {
-        title: 'Ice maker thermistor failure (8E)',
+        title: 'Ice maker thermistor failure (8E / 14E)',
         explanation:
-          "The temperature sensor that times the harvest cycle. Fails about as often as the fill sensor. Code 8E on the panel is the most reliable indicator.",
+          "The temperature sensor that times the harvest cycle. An open or shorted sensor shows as 8E (14E on some fridge-section ice makers), and the ice maker stops harvesting.",
       },
       {
         title: 'Auger motor failure',
         explanation:
-          "The motor that pushes cubes from the bucket into the dispenser chute. When it fails or jams against an ice clump, you get loud grinding and no dispensing.",
+          "The motor that pushes cubes from the bucket into the dispenser chute. When it fails or jams against an ice clump, you get loud grinding and no dispensing. On French Door models the same assembly carries the ice room fan; when that fan stops, condensation forms under the ice maker.",
       },
       {
         title: 'Failed water inlet valve',
@@ -166,37 +166,37 @@ export const SERVICES: Service[] = [
           "The valve that lets water into the fill tube. When it sticks open you get a slow leak; when it fails closed you get no ice at all and often no dispensed water either.",
       },
       {
-        title: 'Cracked auger housing or fill tube',
+        title: 'Cracked ice bucket or blocked ice room drain',
         explanation:
-          "Less common but the source of most mystery freezer-floor leaks. Plastic fatigue from repeated freeze cycles eventually splits the housing.",
+          "A cracked ice bucket leaks meltwater, and a frozen or clogged drain tube lets water back up into the ice room and freeze. Samsung's repair procedure checks both.",
       },
     ],
     repairSteps: [
       'Confirm the symptom — no ice, freeze-up, leak, or error code — and pull the ice bucket to inspect.',
-      'For freeze-ups: thaw the ice room, replace the duct seal, and install a redesigned ice maker assembly if the original is the affected revision.',
-      'For 1E / 8E codes: test the relevant sensor, replace if out of spec, and clear the code.',
-      'For leaks: trace the leak path back to inlet valve, fill tube, or auger housing and replace the failed part.',
+      'For freeze-ups: remove all ice from the ice room with a steamer, seal the gaps in the ice room, check the fill tube and the drain, and replace the fan assembly or ice maker if they have failed.',
+      'For 8E / 14E codes: test the ice maker sensor circuit, replace the ice maker if its sensor has failed, and confirm the code is gone.',
+      'For leaks: trace the leak path back to the inlet valve, fill tube, ice bucket or drain and repair the failed part.',
       'Run a manual harvest cycle and watch a full fill-freeze-harvest sequence before closing the visit.',
     ],
     diyVsCall:
-      "Cleaning a frosted ice maker with a hair dryer will get you a few weeks of ice but the frost will return — the underlying duct-seal issue is not solved. Resetting the ice maker via the front panel is harmless and worth trying. Anything beyond that — opening the duct, replacing sensors, swapping the assembly — is what we do every day, and the Samsung-specific parts are not stocked at typical big-box stores.",
-    relatedErrorCodes: ['1E', '8E'],
+      "Don't thaw a frosted ice maker with a hair dryer or heat gun: Samsung's service bulletin warns that they can melt the plastic liner. Thawing alone also doesn't last — the frost returns until its cause is fixed. Resetting the ice maker via the front panel is harmless and worth trying. Anything beyond that — opening the duct, replacing sensors, swapping the assembly — is what we do every day, and the Samsung-specific parts are not stocked at typical big-box stores.",
+    relatedErrorCodes: ['8E'],
     faq: [
       {
         q: 'My ice maker is frozen solid and the fridge is only two years old. Is this normal?',
-        a: "Sadly yes — it's the most common Samsung complaint we see. The original ice room design lets warm humid air migrate in around the duct seal. The fix is to replace the seal and (often) install the redesigned ice maker.",
+        a: "Sadly yes — it's the most common Samsung complaint we see. Samsung's own service bulletins describe it: warmer air gets into the ice room through gaps in its liner, or the fill tube sprays water, and the moisture freezes around the ice maker. The fix is to remove all the ice, seal the ice room, correct the fill tube and replace any failed parts.",
       },
       {
         q: "Should I just buy a countertop ice maker?",
-        a: "It's a valid escape hatch, but the redesigned Samsung ice maker assembly addresses the freeze-up issue and most repairs hold up long-term. We'll tell you on the visit which is the better call for your specific unit.",
+        a: "It's a valid escape hatch, but a complete repair by Samsung's procedure — all the ice removed, the ice room sealed, the fill tube and fan corrected — usually holds. We'll tell you on the visit which is the better call for your specific unit.",
       },
       {
         q: 'How long does the repair take?',
-        a: "A frozen-up ice maker repair is typically a single visit, 60-90 minutes, including thaw, seal replacement, and a fresh ice maker. We carry the parts on the truck for the most-affected models.",
+        a: 'A frozen-up ice maker repair is typically a single visit, 60-90 minutes, including the thaw, sealing the ice room and any replacement parts. We carry the parts on the truck for the most-affected models.',
       },
       {
-        q: 'My panel shows 1E. Is it safe to keep using the fridge?',
-        a: 'Yes — 1E is an ice maker fill sensor error and does not affect cooling. Turn off the ice maker via the panel until we can replace the sensor.',
+        q: 'My panel shows 8E. Is it safe to keep using the fridge?',
+        a: 'Yes — 8E is an ice maker sensor error and does not stop the fridge from cooling. Turn off the ice maker via the panel until we can repair it.',
       },
     ],
   },
@@ -209,7 +209,7 @@ export const SERVICES: Service[] = [
     shortDescription:
       'Water on the floor, ice on the freezer floor, or puddles in the produce drawers — we trace the leak to its source.',
     longIntro:
-      "Water from a Samsung refrigerator usually comes from one of four sources, and the location of the puddle tells us which one. Water on the floor in front of the unit is almost always the dispenser line, the inlet valve, or — on French Door models — the icemaker fill tube. Water inside the fridge, pooling in the produce drawers, is the defrost drain backing up. An ice sheet on the freezer floor is the same defrost-drain problem, just frozen. Water behind the unit is the supply line itself.\n\nSamsung's defrost drain is one of the most clog-prone designs in the industry. It's narrow, runs through a heated grommet, and on Twin Cooling models it backs up because of a small ice plug forming in the grommet. Once it clogs, the meltwater from the defrost cycle has nowhere to go and overflows into the fridge or freezer. Once you see ice on the freezer floor, you'll see it again every two to four weeks until the drain is properly cleared and (often) the grommet is replaced with the upgraded part.\n\nWe diagnose leaks by location first, then by tracing the water path back. The actual repair is rarely complicated — but skipping the diagnosis and replacing the wrong part is expensive and the leak comes back.",
+      "Water from a Samsung refrigerator usually comes from one of four sources, and the location of the puddle tells us which one. Water on the floor in front of the unit is almost always the dispenser line, the inlet valve, or — on French Door models — the icemaker fill tube. Water inside the fridge, pooling in the produce drawers, is the defrost drain backing up. An ice sheet on the freezer floor is the same defrost-drain problem, just frozen. Water behind the unit is the supply line itself.\n\nSamsung has a service bulletin and a repair kit for this on its dual-evaporator French Door and bottom-freezer models. The drain tube under the evaporator ends in a rubber duck-bill valve that clogs with debris. Defrost water backs up and freezes in the drain pan under the coil, and at every defrost the overflow runs down under the crisper drawers. Melting the ice only buys time: it comes back until the drain is cleared end to end and the drain tubes and the heater's drain clip are replaced with the updated parts from Samsung's kit.\n\nWe diagnose leaks by location first, then by tracing the water path back. The actual repair is rarely complicated — but skipping the diagnosis and replacing the wrong part is expensive and the leak comes back.",
     symptoms: [
       'Water pooling on the floor in front of or under the fridge',
       'Ice sheet building up on the freezer floor',
@@ -224,13 +224,13 @@ export const SERVICES: Service[] = [
       'Failed water filter housing or O-ring',
       'Damaged or punctured water supply line',
       'Cracked drain pan',
-      'Cracked icemaker fill tube',
+      'Ice maker fill tube out of position',
     ],
     causes: [
       {
         title: 'Defrost drain clog',
         explanation:
-          "The most common Samsung leak. The narrow drain channel from the freezer evaporator clogs with debris or freezes at the heater grommet, and meltwater overflows. Symptoms: ice on the freezer floor, water in the produce drawers, or both.",
+          "The most common Samsung leak. The drain under the evaporator clogs with debris at its rubber duck-bill valve, the water backs up and freezes, and meltwater overflows at each defrost. Symptoms: water under the crisper drawers when it is the fridge-side drain, a sheet of ice on the freezer floor when it is the freezer-side drain.",
       },
       {
         title: 'Cracked water inlet valve',
@@ -240,7 +240,7 @@ export const SERVICES: Service[] = [
       {
         title: 'Failed water filter housing or O-ring',
         explanation:
-          "The push-in filter housing on Samsung models has internal O-rings that fail with age. Symptoms: slow drip from the housing area, often noticed when changing the filter.",
+          "The filter seals in its housing with O-rings, and a worn O-ring or a filter that is not fully locked in drips. Symptoms: slow drip from the housing area, often noticed when changing the filter. Samsung's service tip on its twist-lock filter housing adds that third-party filters can leave the locking collar out of position, so the next filter will not seat.",
       },
       {
         title: 'Damaged supply line',
@@ -253,25 +253,25 @@ export const SERVICES: Service[] = [
           "The plastic pan under the unit that catches defrost water. On older units it cracks; meltwater drips onto the floor instead of evaporating off the compressor.",
       },
       {
-        title: 'Cracked icemaker fill tube',
+        title: 'Ice maker fill tube out of position',
         explanation:
-          "On French Door units the fill tube routes through the door hinge area. Plastic fatigue can split it; you get a slow drip down the door.",
+          "On French Door units the water line pushes into the ice maker's fill tube from the back of the cabinet. Inserted too far, it sprays water during the fill; together with gaps in the ice room, that ends up as water under the crispers or running down the left wall of the fridge.",
       },
     ],
     repairSteps: [
       'Locate the leak: floor in front, inside the fridge, ice on freezer floor, or behind the unit.',
-      'For ice-on-freezer-floor: clear the defrost drain and replace the upgraded heater grommet on Twin Cooling models.',
+      'For water under the crispers or ice on the freezer floor: melt the ice, clear the defrost drain end to end, and fit the updated drain tubes and heater drain clip from the Samsung leakage kit on dual-evaporator models.',
       'For dispenser drips: check the water inlet valve seat and replace if cracked.',
       'For under-unit leaks: inspect supply line, filter housing, and drain pan in that order.',
       'Run the dispenser, ice maker, and a defrost cycle to confirm the leak does not return.',
     ],
     diyVsCall:
-      "If the leak is the supply line at the wall valve, that's a tighten-the-fitting fix you can handle. If it's a clogged defrost drain, the proper fix involves opening the freezer back panel and replacing the heater grommet — call. Don't keep mopping ice off the freezer floor for months; the underlying drain issue eventually causes warm-fridge problems too.",
+      "If the leak is the supply line at the wall valve, that's a tighten-the-fitting fix you can handle. If it's a clogged defrost drain, the proper fix involves removing the evaporator cover, clearing the drain and fitting the updated drain parts — call. Don't keep mopping ice off the freezer floor for months; the underlying drain issue eventually causes warm-fridge problems too.",
     relatedErrorCodes: [],
     faq: [
       {
         q: 'There is ice forming on my freezer floor every couple of weeks. Is that the same problem?',
-        a: 'Yes — it is the defrost drain backing up. Meltwater from the defrost cycle has nowhere to go, freezes into a sheet on the floor, and the cycle repeats. Until the drain is cleared and the grommet upgraded, it will keep coming back.',
+        a: 'Yes — it is the defrost drain backing up. Meltwater from the defrost cycle has nowhere to go, freezes into a sheet on the floor, and the cycle repeats. Until the drain is cleared and the updated drain parts are fitted, it will keep coming back.',
       },
       {
         q: 'Can I just shut off the water supply to stop the leak?',
@@ -292,7 +292,7 @@ export const SERVICES: Service[] = [
     shortDescription:
       'Repair for Samsung freezers that no longer hold zero degrees — soft ice cream, frost-free food, or rising freezer temperature.',
     longIntro:
-      "When the freezer side of a Samsung refrigerator stops freezing properly, the failure is almost always one of three things — airflow, sealed system, or controls. The trick is figuring out which without throwing parts at it. Soft ice cream and partially-thawed frozen food point to a freezer that's holding 15-25°F instead of zero. That kind of moderate-warm condition is usually airflow: failed evaporator fan, iced-over coil from a defrost fault, or a door that no longer seals. A freezer that's at or near room temperature points to either a compressor failure or a sealed-system leak.\n\nThe other Samsung-specific pattern is the FlexZone drawer not holding its set temperature. FlexZone is a converter compartment with its own evaporator and damper — when the FlexZone control or its damper fails, the rest of the freezer is fine but the FlexZone drifts warm. Worth checking if your model has one.\n\nWe diagnose with a thermometer on a real shelf, not the panel readout. The panel shows the set point and a sensor reading; the actual food temperature is what matters, and it's not always the same.",
+      "When the freezer side of a Samsung refrigerator stops freezing properly, the failure is almost always one of three things — airflow, sealed system, or controls. The trick is figuring out which without throwing parts at it. Soft ice cream and partially-thawed frozen food point to a freezer that is running well above 0°F. That kind of moderate-warm condition is usually airflow: failed evaporator fan, iced-over coil from a defrost fault, or a door that no longer seals. A freezer that's at or near room temperature points to either a compressor failure or a sealed-system leak.\n\nThe other Samsung-specific pattern is the FlexZone not holding its set temperature. On 4-Door French Door models the FlexZone is a refrigerated drawer fed with a metered amount of cold air; on 4-Door Flex models it is a convertible compartment with its own evaporator, fan and defrost heater. Either way it can drift warm while the rest of the freezer is fine. Worth checking if your model has one.\n\nWe diagnose with a thermometer on a real shelf, not the panel readout. The panel shows the set point and a sensor reading; the actual food temperature is what matters, and it's not always the same.",
     symptoms: [
       'Ice cream is soft or melting',
       'Frozen food is partially thawed',
@@ -307,7 +307,7 @@ export const SERVICES: Service[] = [
       'Iced-over evaporator coil',
       'Sealed-system leak',
       'Door gasket no longer sealing',
-      'FlexZone damper or control failure',
+      'FlexZone air control, fan or sensor failure',
     ],
     causes: [
       {
@@ -323,7 +323,7 @@ export const SERVICES: Service[] = [
       {
         title: 'Sealed-system leak',
         explanation:
-          "Refrigerant leak somewhere in the closed loop. The compressor will run constantly but produce minimal cold. Requires EPA-certified repair.",
+          "Refrigerant leak somewhere in the closed loop. The compressor will run constantly but produce minimal cold. Opening a system charged with R-134a requires EPA Section 608 certification.",
       },
       {
         title: 'Door gasket failure',
@@ -331,14 +331,14 @@ export const SERVICES: Service[] = [
           "A torn or warped freezer gasket lets warm air in. Symptoms: frost on packaging, condensation around the door, longer compressor run times.",
       },
       {
-        title: 'FlexZone damper or control',
+        title: 'FlexZone air control, fan or sensor',
         explanation:
-          "The FlexZone compartment has its own air damper and (on some models) its own evaporator. Damper failure means warm FlexZone with a normal main freezer.",
+          "A FlexZone drawer is cooled through its own air control; a 4-Door Flex convertible zone has its own evaporator, fan and defrost heater. A fault in either leaves a warm FlexZone with a normal main freezer.",
       },
       {
         title: 'Compressor failure',
         explanation:
-          "The least common cause but always possible on units 8+ years old. Compressor humming without cooling, or no compressor sound at all.",
+          "The least common cause, but always possible. Compressor humming without cooling, or no compressor sound at all.",
       },
     ],
     repairSteps: [
@@ -346,11 +346,11 @@ export const SERVICES: Service[] = [
       'Listen for the evaporator fan and the compressor. Silent compressor or fan is a clear failure.',
       'Inspect the door gasket and check for visible frost on packaging.',
       'Pull the rear freezer panel and inspect the evaporator coil for ice buildup.',
-      'Replace the failed component, restore the panel, and verify the freezer pulls down to 0°F within 4 hours.',
+      'Replace the failed component, restore the panel, and verify the freezer temperature is dropping before we leave.',
     ],
     diyVsCall:
-      "Cleaning the door gasket with warm soapy water and a bit of petroleum jelly is a fine DIY tune-up — sometimes that's the entire fix. Past that, the freezer compartment requires panel removal and electrical testing, which is not a typical DIY job.",
-    relatedErrorCodes: ['21E', '5E'],
+      "Cleaning the door gasket with a damp cloth and dish soap is a fine DIY tune-up — sometimes that's the entire fix. Past that, the freezer compartment requires panel removal and electrical testing, which is not a typical DIY job.",
+    relatedErrorCodes: ['21E', '1E'],
     faq: [
       {
         q: 'My freezer is at 20°F but the display says 0°F. Why?',
@@ -358,7 +358,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'How long should a Samsung freezer take to refreeze after a power outage?',
-        a: 'A working freezer with a normal load pulls back to 0°F in about 4 hours. If yours has been off all night and still is not back to spec, something failed — call.',
+        a: "Samsung's own guidance: within about three hours of restarting you should be able to tell the temperature is dropping, and a refrigerator can take up to 28 hours to reach its set temperature with the doors kept closed. If nothing has changed after a few hours, something failed — call.",
       },
       {
         q: 'Is it worth fixing a 10-year-old Samsung freezer?',
@@ -369,13 +369,13 @@ export const SERVICES: Service[] = [
   {
     slug: 'compressor-repair',
     title: 'Samsung Refrigerator Compressor Repair',
-    h1: 'Samsung Linear & Inverter Compressor Repair',
+    h1: 'Samsung Digital Inverter Compressor Repair',
     metaDescription:
       'Samsung compressor repair and replacement, including digital inverter compressors. Diagnosis, parts, and labor. Call {PHONE}.',
     shortDescription:
       'Diagnose compressor start failures, noisy compressors, and dead compressors on Samsung refrigerators — including digital inverter models.',
     longIntro:
-      "Samsung uses a digital inverter compressor on most modern refrigerators. The inverter board feeds the compressor a variable-frequency drive signal, so the compressor speeds up or slows down depending on cooling demand instead of cycling on and off. It's quieter and more efficient than a fixed-speed compressor, but it adds a failure mode — when the inverter board fails, the compressor doesn't run, and the symptom looks identical to a dead compressor.\n\nThe code that usually tells you something is wrong is 84C — compressor start failure. It can mean the inverter board is dead, the compressor is dead, the wiring between them is open, or (occasionally) a low-voltage condition is preventing start. The diagnostic order matters: test the inverter board first, then the compressor, because the board is roughly an eighth of the cost of a compressor and far more often the failure.\n\nWhen the compressor itself has failed, the math gets harder. Compressor + sealed-system labor is one of the most expensive refrigerator repairs. On a unit that's six years old or less and otherwise sound, it's usually worth it. On an older unit, replacement of the whole fridge often makes more sense — and we'll tell you that honestly on the visit.",
+      "Samsung uses a digital inverter compressor on most modern refrigerators. The inverter board feeds the compressor a variable-frequency drive signal, so the compressor speeds up or slows down depending on cooling demand instead of cycling on and off. It's quieter and more efficient than a fixed-speed compressor, but it adds a failure mode — when the inverter board fails, the compressor doesn't run, and the symptom looks identical to a dead compressor.\n\nThe code that usually tells you something is wrong is 84C — Samsung's compressor lock code. It can mean the inverter board is failing, the compressor is locked or failing, the wiring between them is open, or (occasionally) the supply voltage is low. The diagnostic order matters: test the inverter board first, then the compressor, because the board is the cheaper part and Samsung's checklist for 84C includes it along with the input voltage.\n\nWhen the compressor itself has failed, the math gets harder. Compressor + sealed-system labor is one of the most expensive refrigerator repairs. On a unit that's six years old or less and otherwise sound, it's usually worth it. On an older unit, replacement of the whole fridge often makes more sense — and we'll tell you that honestly on the visit.",
     symptoms: [
       'Compressor clicks on, then shuts off after a few seconds',
       'Loud humming or buzzing from the back of the fridge',
@@ -396,17 +396,17 @@ export const SERVICES: Service[] = [
       {
         title: 'Failed inverter board',
         explanation:
-          "The most common 84C cause. The board sits on the back of the unit near the compressor. Symptoms: 84C, no compressor noise, panel and lights work normally.",
+          "A common 84C cause. Symptoms: 84C, no compressor noise, panel and lights work normally.",
       },
       {
         title: 'Failed compressor',
         explanation:
-          "Less common than inverter board failure but always possible. Symptoms: hot compressor body, persistent buzzing without start, sometimes a tripped breaker.",
+          "Always possible. Symptoms: hot compressor body, persistent buzzing without start, sometimes a tripped breaker.",
       },
       {
         title: 'Start relay or capacitor (older non-inverter Samsung models)',
         explanation:
-          "On the few remaining non-inverter Samsung units, the start relay is the typical failure point. Cheap part, easy fix.",
+          "On a digital inverter model the inverter board starts and drives the compressor, so there is no start relay to replace. A start relay only applies to a conventional fixed-speed compressor.",
       },
       {
         title: 'Refrigerant charge issue',
@@ -421,7 +421,7 @@ export const SERVICES: Service[] = [
       {
         title: 'Voltage drop on a shared circuit',
         explanation:
-          "Refrigerator on the same 15A circuit as a microwave or space heater. Inrush current at compressor start drops below the start threshold and the compressor never gets going.",
+          "Refrigerator on the same circuit as a microwave or space heater. When the supply sags, the inverter board can refuse to run the compressor: Samsung's service data flags a low-voltage error at about 106 V AC or below.",
       },
     ],
     repairSteps: [
@@ -432,12 +432,12 @@ export const SERVICES: Service[] = [
       'On a confirmed bad compressor, present the cost of compressor + sealed-system labor vs. unit replacement before proceeding.',
     ],
     diyVsCall:
-      "Verifying the unit has its own circuit and pulling out from the wall to clear the condenser coil — both safe DIY tasks that occasionally fix a thermal-shutdown issue. Anything beyond that requires testing high-voltage components and (for the compressor itself) sealed-system work that requires an EPA certification by law.",
+      "Verifying the unit has its own circuit and pulling out from the wall to clear the condenser coil — both safe DIY tasks that occasionally fix a thermal-shutdown issue. Anything beyond that requires testing high-voltage components and, for the compressor itself, sealed-system work: on units charged with R-134a that legally requires EPA Section 608 certification, and the R-600a used in other Samsung units is flammable.",
     relatedErrorCodes: ['84C'],
     faq: [
       {
         q: 'My panel shows 84C. Is the compressor dead?',
-        a: 'Maybe — but more often the inverter board is the failure, not the compressor. The board costs roughly an eighth of a compressor replacement, so we always test the board first.',
+        a: 'Not necessarily. Samsung lists the inverter board and the input voltage alongside the compressor for this code. The board is the cheaper part, so we always test it first.',
       },
       {
         q: 'How long does a compressor replacement take?',
@@ -445,7 +445,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'Is a Samsung digital inverter compressor under warranty?',
-        a: 'Compressors on Samsung refrigerators usually carry a 10-year limited warranty, but the labor is rarely covered after the first year. Have your model and serial number ready and we will check warranty status before quoting.',
+        a: "Samsung's U.S. limited warranty covers the digital inverter compressor for 10 years on the part and 5 years on labor, and the sealed system for 5 years parts and labor. Warranty repairs go through Samsung's own service network, not through us, so if your unit is inside those terms, call Samsung first. Have your model and serial number ready and we will tell you whether it is worth that call.",
       },
       {
         q: 'Should I replace a 12-year-old fridge instead of fixing the compressor?',
@@ -462,7 +462,7 @@ export const SERVICES: Service[] = [
     shortDescription:
       'Replace failed main control boards (PCBs) and display boards causing communication errors, dead panels, and erratic behavior.',
     longIntro:
-      "Samsung refrigerators have at least two control boards — the main PCB on the back of the unit and the display/control board behind the front panel. They communicate over a low-voltage data bus, and when communication fails (41C, PC ER) the panel becomes unreliable even though cooling may continue. Most calls in this category fall into one of three buckets: a dead panel, intermittent error codes, or symptoms where the fridge keeps doing something the panel says it shouldn't (compressor running while in Power Cool off, fans cycling oddly).\n\nDiagnostically, board failures are tricky because the symptoms can mimic sensor or motor failures. We always test the suspected sensor or motor first — boards are the expensive replacement and we don't want to swap one when the actual failure is a $30 thermistor reporting nonsense. When the board really is the culprit, replacement is usually a 60-90 minute job including programming the model-specific configuration the new board needs.\n\nA particular Samsung-specific pattern: power surges. The boards on Samsung refrigerators are not especially surge-tolerant, and a single nearby lightning strike or power-grid blip can take out the inverter board, the main PCB, and the display all at once. Surge protection on the dedicated fridge circuit is not paranoid; we recommend it routinely.",
+      "Samsung refrigerators have at least two control boards — the main PCB and the display/control board behind the front panel — and inverter models add a separate inverter board for the compressor. They communicate over a low-voltage data bus, and when communication fails (41C, PC ER) the panel becomes unreliable even though cooling may continue. Most calls in this category fall into one of three buckets: a dead panel, intermittent error codes, or symptoms where the fridge keeps doing something the panel says it shouldn't (compressor running while in Power Cool off, fans cycling oddly).\n\nDiagnostically, board failures are tricky because the symptoms can mimic sensor or motor failures. We always test the suspected sensor or motor first — boards are the expensive replacement and we don't want to swap one when the actual failure is a $30 thermistor reporting nonsense. When the board really is the culprit, replacement is usually a 60-90 minute job, including any setup the new board needs for the model.\n\nA particular Samsung-specific pattern: power surges. Samsung's own code list ties several faults to power events: voltage and compressor-current errors after a surge or brownout, and communication errors after a surge. A nearby lightning strike or a grid event can damage more than one board at once. Surge protection on the dedicated fridge circuit is not paranoid; we recommend it routinely.",
     symptoms: [
       'Display panel is dead or showing garbled characters',
       'Communication error codes (41C, PC ER)',
@@ -472,9 +472,9 @@ export const SERVICES: Service[] = [
       'Multiple unrelated symptoms appearing at once after a storm',
     ],
     commonCauses: [
-      'Failed main PCB on the back of the unit',
+      'Failed main PCB',
       'Failed display board behind the front panel',
-      'Damaged ribbon cable between display and main board',
+      'Loose or damaged wire harness between display and main board',
       'Surge or voltage spike damage',
       'Moisture intrusion into the control board housing',
       'Failed door switch reporting wrong state to the board',
@@ -483,7 +483,7 @@ export const SERVICES: Service[] = [
       {
         title: 'Main PCB failure',
         explanation:
-          "The board on the back of the unit that runs the cooling cycle, defrost timing, and ice maker. Symptoms: erratic cooling, multiple error codes at once, defrost system not running.",
+          "The board that runs the cooling cycle, defrost timing, and ice maker. Symptoms: erratic cooling, multiple error codes at once, defrost system not running.",
       },
       {
         title: 'Display board failure',
@@ -493,7 +493,7 @@ export const SERVICES: Service[] = [
       {
         title: 'Communication failure (41C, PC ER)',
         explanation:
-          "The data link between main PCB and display board. Often caused by a damaged ribbon cable in the door hinge area, or by a failure of either board's data transceiver.",
+          "The data link between main PCB and display board. Often caused by a loose or damaged wire harness connector above the door or in the hinge, sometimes by a failed board. On Family Hub models Samsung also ties 41C to out-of-date software.",
       },
       {
         title: 'Surge damage',
@@ -503,7 +503,7 @@ export const SERVICES: Service[] = [
       {
         title: 'Moisture intrusion',
         explanation:
-          "The main PCB housing on Samsung units is not fully sealed. A leaking water line behind the unit can drip onto the board over months and corrode it.",
+          "Water reaching a control board or its connectors — from a leak or heavy condensation — corrodes them over time. We check for it whenever a board has failed.",
       },
       {
         title: 'Wrong-state sensor input',
@@ -514,12 +514,12 @@ export const SERVICES: Service[] = [
     repairSteps: [
       'Reproduce the failure — code, dead panel, wrong cycle behavior — and document what works and what does not.',
       'Test the obvious sensor or switch inputs that could mimic a board failure (door switches, thermistors).',
-      'For 41C / PC ER: inspect the ribbon cable in the door hinge, then test the data line at the main board.',
-      'Replace the failed board. New boards usually require programming the model-specific configuration.',
+      'For 41C / PC ER: reseat the wire harness connector above the door, inspect the wiring through the hinge, then test the data line at the main board.',
+      'Replace the failed board and complete any setup it needs for the model.',
       'Verify all panel functions, run a defrost cycle, and confirm the original symptom is gone before closing.',
     ],
     diyVsCall:
-      "Power-cycling the unit at the breaker for 10 minutes is harmless and occasionally clears a soft fault. Cleaning the door switches with a contact cleaner is a fine DIY check. Past that — opening the back of the unit and probing high-voltage circuits — is what we do every day, and the boards themselves are not always available at retail.",
+      "If no code is showing, a two-minute power cycle is Samsung's own first step; if a code is showing, write it down first. For PC ER, Samsung's fix is to switch off power and reconnect the wire harness connector above the door. Past that — opening the back of the unit and probing high-voltage circuits — is what we do every day, and the boards themselves are not always available at retail.",
     relatedErrorCodes: ['41C', 'PC ER'],
     faq: [
       {
@@ -545,7 +545,7 @@ export const SERVICES: Service[] = [
     shortDescription:
       'Replace damaged door gaskets that cause frost buildup, condensation, and forced compressor cycling.',
     longIntro:
-      "A failed door gasket on a Samsung refrigerator is one of the few problems that gets steadily worse without ever making the fridge stop working entirely. Warm humid air leaks past the gasket continuously, the cooling system runs longer to compensate, frost builds up where it shouldn't, and the energy bill creeps up. Most homeowners notice the symptom (frost on the inside ceiling, water in the produce drawers, ice on the freezer floor) before they connect it to a torn or warped gasket.\n\nSamsung gaskets are typically magnetic press-fit. The magnet inside the gasket pulls the gasket against the cabinet flange and the seal forms. They fail in three ways: the gasket itself tears (usually at a corner from heavy door pulls), the magnet weakens and the seal stops forming reliably, or the gasket warps from a previous frost event and no longer sits flat. Less commonly, the door alignment shifts (loose hinges) and even a perfect gasket can't seal because the door sits crooked.\n\nReplacement is straightforward — about a 30-minute job per door, and we carry the common Samsung gasket profiles on the truck. The trickier work is on door alignment when the hinges have worn; that needs more time but is also a one-visit fix.",
+      "A failed door gasket on a Samsung refrigerator is one of the few problems that gets steadily worse without ever making the fridge stop working entirely. Warm humid air leaks past the gasket continuously, the cooling system runs longer to compensate, frost builds up where it shouldn't, and the energy bill creeps up. Most homeowners notice the symptom (frost on the inside ceiling, water in the produce drawers, ice on the freezer floor) before they connect it to a torn or warped gasket.\n\nSamsung door gaskets are magnetic: a magnet strip inside the gasket pulls it against the cabinet and the seal forms. They fail in three ways: the gasket itself tears (usually at a corner from heavy door pulls), the magnet weakens and the seal stops forming reliably, or the gasket warps from a previous frost event and no longer sits flat. Less commonly, the door alignment shifts (loose hinges) and even a perfect gasket can't seal because the door sits crooked.\n\nReplacement is straightforward — about a 30-minute job per door, and we carry the common Samsung gasket profiles on the truck. The trickier work is on door alignment when the hinges have worn; that needs more time but is also a one-visit fix.",
     symptoms: [
       'Visible gap between door and cabinet when closed',
       'Frost or condensation around the door edge',
@@ -558,8 +558,8 @@ export const SERVICES: Service[] = [
       'Gasket torn at the corner from heavy door pulls',
       'Magnetic strip inside the gasket has weakened',
       'Door alignment shifted (hinges loose or worn)',
-      'Cabinet flange warped from a previous frost event',
-      'Adhesive failure on a press-fit gasket',
+      'Door or liner out of shape so the gasket cannot seat',
+      'Gasket lifting away from the door',
       'Mold growth weakening the gasket material',
     ],
     causes: [
@@ -579,26 +579,26 @@ export const SERVICES: Service[] = [
           "Hinges wear, the door sits slightly crooked, and even a new gasket can't seal. Diagnosed by checking gap consistency around all four sides with the door closed.",
       },
       {
-        title: 'Warped cabinet flange',
+        title: 'Door or liner out of shape',
         explanation:
-          "A past freeze-thaw event (defrost system fault) warped the metal flange the gasket presses against. Usually visible as a wave in the otherwise-flat flange.",
+          "Sometimes the gasket is fine and the surface is not. Samsung service bulletins describe side-by-side freezer doors deformed at the top hinge corner and French Door freezer drawers held open by a bowed liner. Both let warm air in and frost the top of the freezer, and both are fixed with a specific updated part.",
       },
       {
-        title: 'Adhesive failure',
+        title: 'Gasket lifting from the door',
         explanation:
-          "On press-fit gaskets the adhesive backing eventually fails and the gasket lifts away from its retainer. Re-adhesion usually fails too — replacement is the right call.",
+          "A gasket that has pulled away from the door along part of its length no longer seals there. If it will not seat back and stay, replacement is the right call.",
       },
       {
         title: 'Mold growth',
         explanation:
-          "Mold weakens the gasket material from the inside. Symptoms: black or pink staining inside the gasket folds, gasket feels soft or breaks easily. Replace, don't try to clean.",
+          "Surface mold wipes off with a damp cloth and dish soap — Samsung recommends cleaning the seals about once a month. If the staining is deep inside the gasket folds and the gasket feels soft or breaks easily, replace it.",
       },
     ],
     repairSteps: [
       'Visual inspection of all four sides of the door for visible tears, gaps, or compression marks.',
       'Dollar-bill test: close the door on a bill and try to pull it out. Easy pull = gasket failure at that location.',
       'Check door alignment — measure gap consistency around the perimeter with the door closed.',
-      'Replace the gasket (or gaskets — French Door units have two), seating into the retainer or attaching with new adhesive.',
+      'Replace the gasket (or gaskets — French Door units have two), seating it fully all the way around.',
       'Verify the seal with a fresh dollar-bill test on all four sides and watch the door close-and-stay-closed.',
     ],
     diyVsCall:
@@ -607,7 +607,7 @@ export const SERVICES: Service[] = [
     faq: [
       {
         q: 'How do I know if my gasket is bad without taking it apart?',
-        a: "Close the door on a dollar bill and try to pull it out. If it slides out with no resistance, the gasket isn't sealing at that spot. Walk it around the perimeter — if any side fails, the gasket needs replacement.",
+        a: "Close the door on a dollar bill and try to pull it out. If it slides out with no resistance, the gasket isn't sealing at that spot. Walk it around the perimeter. If a spot fails, clean the seal and test again — Samsung's own guide says the same — and if it still fails, the gasket needs replacement.",
       },
       {
         q: 'Can mold on the gasket make us sick?',
@@ -615,7 +615,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'How long do Samsung gaskets last?',
-        a: 'Typically 7-10 years on a residential refrigerator. Heavy use (kids, frequent door pulls, hot kitchens) shortens that. Replacing one as a maintenance item before it fails is reasonable.',
+        a: 'There is no fixed figure — it depends on use. Kids, frequent door pulls and hot kitchens shorten it. Clean the seals regularly, and replace a gasket when it still fails the dollar-bill test after cleaning.',
       },
     ],
   },
@@ -628,7 +628,7 @@ export const SERVICES: Service[] = [
     shortDescription:
       'Identify and silence the source of buzzing, clicking, grinding, or knocking from your Samsung refrigerator.',
     longIntro:
-      "Refrigerator noises map cleanly to specific failed parts, and on Samsung the matching is consistent enough that we can usually narrow it down before opening the unit. A loud buzz from the back is the inverter compressor working hard or the inverter board itself failing. A clicking sound every few minutes is usually a relay cycling or — on French Door models — the FlexZone damper motor. Grinding or scraping inside the freezer is a fan blade hitting an ice buildup. Knocking when the compressor cycles on is worn compressor mounting grommets. A high-pitched whine is a fan motor with dry bearings.\n\nWhat noise is not, on a Samsung refrigerator, is something you can ignore and hope it stops. Most of these noises are early warnings of a bigger failure. The whining fan eventually seizes (then the freezer warms up). The clicking relay eventually gets stuck (then the compressor never starts). The grinding ice fan eventually breaks the blade off (then no airflow). Diagnosing the noise early and replacing the failing part is far cheaper than waiting for the cascading failure.\n\nWe'll typically arrive, listen for a few cycles, isolate the source, and quote the repair on the spot. Most noise repairs are single-visit jobs.",
+      "Refrigerator noises map cleanly to specific failed parts, and on Samsung the matching is consistent enough that we can usually narrow it down before opening the unit. A loud buzz from the back is the inverter compressor working hard or the inverter board itself failing. A clicking sound every few minutes is usually a relay or a damper cycling. A loud pop or bang once or twice a day is usually the fridge evaporator's drain pan expanding and contracting between cooling and defrost — Samsung documents it and cures it with a foam pad behind the pan. Grinding or scraping inside the freezer is a fan blade hitting an ice buildup. Knocking when the compressor cycles on is worn compressor mounting grommets. A high-pitched whine usually comes from a fan motor.\n\nWhat noise is not, on a Samsung refrigerator, is something you can ignore and hope it stops. Most of these noises are early warnings of a bigger failure. The whining fan eventually seizes (then the freezer warms up). The clicking relay eventually gets stuck (then the compressor never starts). The grinding ice fan eventually breaks the blade off (then no airflow). Diagnosing the noise early and replacing the failing part is far cheaper than waiting for the cascading failure.\n\nWe'll typically arrive, listen for a few cycles, isolate the source, and quote the repair on the spot. Most noise repairs are single-visit jobs.",
     symptoms: [
       'Loud buzzing or humming from the back',
       'Clicking sound every few minutes',
@@ -643,7 +643,7 @@ export const SERVICES: Service[] = [
       'Failing inverter board',
       'Loose drain pan vibrating against the cabinet',
       'Ice maker auger motor straining against frozen ice',
-      'Failed defrost timer / relay clicking',
+      'Relay clicking repeatedly',
     ],
     causes: [
       {
@@ -659,7 +659,7 @@ export const SERVICES: Service[] = [
       {
         title: 'Failing inverter board',
         explanation:
-          "A loud, constant buzz from the back of the unit, often louder than the compressor itself. The board's switching circuitry is failing.",
+          "A loud, constant buzz or hum from the compressor area that was not there before can come from the inverter board or from the compressor it drives. It takes testing under load to tell which.",
       },
       {
         title: 'Loose drain pan',
@@ -672,7 +672,7 @@ export const SERVICES: Service[] = [
           "When the ice in the bucket clumps together, the auger motor strains and groans. Symptoms: noise from the door, often paired with no ice dispensing.",
       },
       {
-        title: 'Defrost timer or relay clicking',
+        title: 'Relay clicking',
         explanation:
           "Loud, repeated clicks every few seconds usually indicate a relay trying to engage and failing. Symptoms: clicking, often paired with a non-starting compressor.",
       },
@@ -690,15 +690,15 @@ export const SERVICES: Service[] = [
     faq: [
       {
         q: 'Is a buzzing fridge dangerous?',
-        a: "Not in the short term, but a constant loud buzz usually means the inverter board is failing. Left alone, it eventually stops driving the compressor and the unit stops cooling. Address it within a couple of weeks rather than waiting.",
+        a: "Not in the short term, but a new, constant loud buzz from the back can come from the inverter board or from the compressor it drives, and it takes testing to tell which. A failing board eventually stops driving the compressor and the unit stops cooling. Address it within a couple of weeks rather than waiting.",
       },
       {
         q: 'Can I tighten the compressor mounts myself?',
         a: "Theoretically yes — they're accessible from the back. Practically, the new grommets need the right Samsung-spec parts and the compressor has to be lifted slightly to clear them. Doable for a confident DIYer; quick for us.",
       },
       {
-        q: 'My fridge gets quiet when I close the freezer door. Is that normal?',
-        a: "Slightly muffled, sure — the freezer compartment is where most noise originates. If it goes from loud-grinding to silent when you close the door, the noise source is inside the freezer (almost always the evaporator fan). Worth a service call.",
+        q: 'The noise stops when I open the door. What does that mean?',
+        a: "That points at a fan. Samsung's door switches stop the evaporator fans while a door is open, so a noise that stops the moment you open the fridge or freezer is almost always a fan blade touching ice — in the ice room or at the top of the evaporator. Worth a service call: the ice is there for a reason.",
       },
     ],
   },
@@ -711,7 +711,7 @@ export const SERVICES: Service[] = [
     shortDescription:
       'Decode the error code on your Samsung display panel and get the underlying fault repaired the same day.',
     longIntro:
-      "Samsung refrigerator panels report specific faults as alphanumeric codes, and once you know the code the diagnostic path is short. The E-series codes (1E, 5E, 8E, 21E, 22E) are sensor and fan faults — the panel is reporting that one of the data inputs it expected has gone out of range, or one of the motors it expected to be turning is not. Those are usually $30-$80 part repairs and single-visit fixes.\n\nThe C-series codes (41C, 84C, PC ER) are higher up the stack. 41C and PC ER are panel-to-board communication failures, often caused by a damaged ribbon cable, a failed display board, or a failed main PCB. 84C is compressor start failure — most often the inverter board, occasionally the compressor itself. OF OF is not a fault at all; it's Demo mode (showroom mode) accidentally activated, which disables the compressor.\n\nBelow we link to a dedicated page for each code with what it means, what to safely try first, and when to stop trying and call. If you have a code on your panel right now, jump straight to that page.",
+      "Samsung refrigerator panels report specific faults as alphanumeric codes, and once you know the code the diagnostic path is short. The E-series codes (1E, 5E, 8E, 21E, 22E) are sensor and fan faults — the panel is reporting that one of the data inputs it expected has gone out of range, or one of the motors it expected to be turning is not. Those are usually $30-$80 part repairs and single-visit fixes.\n\nCodes ending in C are not a separate family: newer panels show some of the same faults with a C instead of an E, so 22C is the same fridge fan error as 22E. 41C and PC ER are communication failures between the display and the main board, often a loose or damaged wire harness, sometimes a failed display board or main PCB. 84C is Samsung's compressor lock code — the inverter board or the compressor itself. OF OF is not a fault at all; it's Cooling Off mode (demo mode) accidentally activated, which stops all cooling.\n\nBelow we link to a dedicated page for each code with what it means, what to safely try first, and when to stop trying and call. If you have a code on your panel right now, jump straight to that page.",
     symptoms: [
       'Numeric or alphanumeric error code on the display',
       'Display alternating between temperature and a code',
@@ -723,7 +723,7 @@ export const SERVICES: Service[] = [
       'Failed sensor (thermistor) — most common cause of E-series codes',
       'Failed evaporator or fridge fan motor',
       'Communication failure between main board and display',
-      'Compressor start failure (inverter board or compressor)',
+      'Compressor lock (inverter board or compressor)',
       'Demo mode or cooling-off mode accidentally enabled',
     ],
     causes: [
@@ -735,12 +735,12 @@ export const SERVICES: Service[] = [
       {
         title: 'Communication failure (41C, PC ER)',
         explanation:
-          "The main PCB on the back of the unit cannot talk to the display board on the door. Usually a damaged ribbon cable, a failed board, or moisture intrusion.",
+          "The main PCB cannot talk to the display board on the door. Usually a loose or damaged wire harness, sometimes a failed board; on Family Hub models, out-of-date software.",
       },
       {
-        title: 'Compressor start failure (84C)',
+        title: 'Compressor lock (84C)',
         explanation:
-          "Inverter board or compressor itself. We always test the inverter board first — it's the more common failure and the cheaper fix.",
+          "Inverter board or compressor itself. We always test the inverter board first — it's the cheaper fix.",
       },
       {
         title: 'Demo / cooling-off mode (OF OF)',
@@ -748,25 +748,25 @@ export const SERVICES: Service[] = [
           "Showroom mode that disables the compressor while keeping the panel and lights working. Not a fault — just needs to be exited via the panel.",
       },
       {
-        title: 'Ice maker subsystem (1E, 8E)',
+        title: 'Ice maker subsystem (8E, 14E, 39E, 40E)',
         explanation:
-          "1E is the fill sensor; 8E is the ice maker thermistor. Both fail at similar rates and both are usually paired with no-ice or freeze-up symptoms.",
+          "8E and 14E are ice maker sensor errors, 39E is an ice maker function error and 40E is the ice room fan. They usually come with no-ice or freeze-up symptoms.",
       },
     ],
     repairSteps: [
       'Note the exact code (some look similar — 21E vs 22E, 8E vs 5E) and pair it with the symptom.',
-      'Try a 5-10 minute power-cycle at the breaker. Some E codes clear on a soft fault.',
+      'Leave the code on the display. Samsung asks owners not to unplug the fridge or press buttons to clear a code unless its steps for that code say so — for 22E, 88 88 and PC ER they do.',
       'For codes that return: the dedicated error-code page tells you what to test and replace.',
       'Replace the failed sensor / motor / board and clear the code.',
       'Run the affected subsystem (defrost, ice maker, compressor) to verify the code does not return.',
     ],
     diyVsCall:
-      "Power-cycling at the breaker is the safe first step for any code. For OF OF, exiting Demo mode via the panel is a 10-second fix you can do yourself (instructions on the OF OF page). Beyond that, the fix is component replacement and that's where we come in.",
+      "Write the code down before anything else. Samsung asks owners not to unplug the fridge or work the panel to clear a code unless the steps for that code say so: for 22E, unplug and defrost with the doors open; for a voltage code such as 88 88, power off for a minute; for PC ER, reconnect the door wire harness. For OF OF, exiting Cooling Off mode via the panel is a 10-second fix you can do yourself (instructions on the OF OF page). Beyond that, the fix is component replacement and that's where we come in.",
     relatedErrorCodes: ['1E', '5E', '8E', '21E', '22E', '41C', '84C', 'OF OF', 'PC ER'],
     faq: [
       {
         q: 'My panel keeps showing different codes. Is the whole fridge dying?',
-        a: 'Usually it means the main PCB is failing — when the board itself glitches, it can throw codes from multiple subsystems even though the underlying sensors and motors are fine. Worth an on-site diagnosis before assuming the worst.',
+        a: 'It can mean the main PCB is failing — when the board itself glitches, it can throw codes from multiple subsystems even though the underlying sensors and motors are fine. Worth an on-site diagnosis before assuming the worst.',
       },
       {
         q: 'Can I just put tape over the code and ignore it?',
@@ -774,7 +774,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: 'Where do I find the model number to look up the right code list?',
-        a: "Inside the fridge on the left wall, or on a sticker behind the kick-plate at the bottom of the unit. Format is usually RF##XXXXX or RS##XXXXX. Have it ready when you call and we can confirm the code's meaning for your specific model.",
+        a: "On a label inside the fridge compartment, on a side wall above the top shelf, or on the label at the lower left of the cabinet exterior, near the front. Format is usually RF##XXXXX or RS##XXXXX. Have it ready when you call and we can confirm the code's meaning for your specific model.",
       },
     ],
   },
